@@ -91,8 +91,7 @@ struct ReadingLibrary<Item: Identifiable, Card: View>: View {
         .frame(maxWidth: 920)
         .padding(LearningLayout.pagePadding)
         .frame(maxWidth: .infinity)
-        .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always),
-                    prompt: "搜索标题或正文")
+        .searchable(text: $search, prompt: "搜索标题或正文")
     }
 }
 
