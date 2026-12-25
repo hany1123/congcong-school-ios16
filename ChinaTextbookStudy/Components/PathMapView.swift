@@ -202,7 +202,7 @@ struct PathMapView: View {
                     .task(id: node.id) { previewFocused = true }
                 }
                 .id(node.id)
-                .scrollBounceBehavior(.basedOnSize)
+                .compatScrollBounceBasedOnSize()
                 .frame(maxHeight: 144)
                 .fixedSize(horizontal: false, vertical: true)
                 Button { withAnimation(reduceMotion ? nil : Motion.press) { selectedIndex = nil } } label: {

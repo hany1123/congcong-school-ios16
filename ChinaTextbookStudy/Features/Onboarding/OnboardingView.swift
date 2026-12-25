@@ -64,7 +64,7 @@ struct OnboardingView: View {
                     .padding(20)
                     .frame(maxWidth: .infinity)
                 }
-                .scrollBounceBehavior(.basedOnSize)
+                .compatScrollBounceBasedOnSize()
                 .id(step)
                 .transition(.opacity)
             }

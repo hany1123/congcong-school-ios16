@@ -382,7 +382,7 @@ struct PassageReaderView: View {
 
     /// 开一轮跟读。按钮和错误卡片的「再试一次」共用同一条路径。
     private func startFollowup(_ passage: Passage) {
-        if AVAudioApplication.shared.recordPermission == .undetermined {
+        if AVAudioSession.sharedInstance().recordPermission == .undetermined {
             showMicrophoneApproval = true
         } else {
             startApprovedFollowup(passage)
@@ -778,7 +778,9 @@ final class FollowupSession: ObservableObject {
         let gen = runGeneration
         task = Task { [weak self] in
             guard let self, gen == self.runGeneration, !Task.isCancelled else { return }
-            let granted = await AVAudioApplication.requestRecordPermission()
+            let granted = await withCheckedContinuation { continuation in
+                AVAudioSession.sharedInstance().requestRecordPermission { continuation.resume(returning: $0) }
+            }
             guard gen == self.runGeneration, !Task.isCancelled else { return }
             guard granted else {
                 self.stage = .deniedMic

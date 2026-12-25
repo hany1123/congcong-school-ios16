@@ -39,6 +39,14 @@ extension View {
         return AnyView(self)
     }
 
+    /// `.compatScrollBounceBasedOnSize()` is iOS 16.4+.
+    func compatScrollBounceBasedOnSize() -> some View {
+        if #available(iOS 16.4, *) {
+            return AnyView(self.compatScrollBounceBasedOnSize())
+        }
+        return AnyView(self)
+    }
+
     /// `.symbolEffect(.pulse)` is iOS 17+; use a plain scale pulse on iOS 16.
     func compatPulseEffect(active: Bool) -> some View {
         guard active else { return AnyView(self) }

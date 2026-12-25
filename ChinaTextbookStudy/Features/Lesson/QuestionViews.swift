@@ -59,8 +59,8 @@ struct PracticeQuestionView: View {
                                            reactKey: answerMascot.key(checked: verdict != nil), narrates: true)
                                     .background {
                                         GeometryReader { frame in
-                                            let center = CGPoint(x: frame.size.width / 2, y: frame.size.height / 2)
-                                            let visible = frame.bounds(of: .scrollView)?.contains(center) == true
+                                            let rect = frame.frame(in: .named("questionScroll"))
+                                            let visible = rect.midY >= 0 && rect.midY <= geometry.size.height
                                             Color.clear.preference(key: VisibleQuestionMascotTurn.self,
                                                                    value: visible ? answerMascot.turn : nil)
                                         }
@@ -98,6 +98,7 @@ struct PracticeQuestionView: View {
                 .frame(maxWidth: .infinity)
             }
             .scrollDismissesKeyboard(.interactively)
+            .coordinateSpace(name: "questionScroll")
             .onAppear { readingPrompt = true }
         }
         .transition(reduceMotion ? .identity : .asymmetric(
@@ -476,7 +477,7 @@ private struct FillBlankQuestionView: View {
             keyboard == .decimalPad ? "输入数字" : "在这里作答",
             text: Binding(get: { answer }, set: onChange),
             prompt: Text(keyboard == .decimalPad ? "输入数字" : "在这里作答")
-                .foregroundStyle(DuoColors.inkSofter)
+                .foregroundColor(DuoColors.inkSofter)
         )
         .keyboardType(keyboard)
         .focused($editing)

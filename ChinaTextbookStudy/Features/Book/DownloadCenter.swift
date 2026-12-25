@@ -134,11 +134,7 @@ struct DownloadCenter: View {
             .background(DuoColors.bg.ignoresSafeArea())
             .navigationTitle("下载管理")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("完成") { dismiss() }.accessibilityIdentifier("downloads-done")
-                }
-            }
+            .navigationBarItems(trailing: Button("完成") { dismiss() }.accessibilityIdentifier("downloads-done"))
             .searchable(text: $query, isPresented: $searching, placement: .navigationBarDrawer(displayMode: .always), prompt: "搜索课本、年级或学科")
             .task { await load() }
             .task(id: downloader.libraryRevision) {

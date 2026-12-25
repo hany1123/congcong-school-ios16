@@ -99,7 +99,7 @@ struct ShopView: View {
         }
         .task(id: notice?.id) {
             guard let notice else { return }
-            AccessibilityNotification.Announcement(notice.message).post()
+            UIAccessibility.post(notification: .announcement, argument: notice.message)
             do {
                 try await Task.sleep(for: .seconds(2))
                 withAnimation(reduceMotion ? nil : Motion.reveal) { self.notice = nil }
