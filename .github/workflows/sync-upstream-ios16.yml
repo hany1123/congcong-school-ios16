@@ -72,7 +72,7 @@ jobs:
           rm -rf build/Payload/ChinaTextbookStudy.app
           cp -R "$APP" build/Payload/
           (cd build && zip -qry ../../../../CongcongSchool-iOS16-TrollStore.ipa Payload)
-          ls -lh ../../../../CongcongSchool-iOS16-TrollStore.ipa
+          ls -lh ../../../CongcongSchool-iOS16-TrollStore.ipa
 
       - name: Publish IPA Release and manifest
         if: steps.check.outputs.changed == 'true'
