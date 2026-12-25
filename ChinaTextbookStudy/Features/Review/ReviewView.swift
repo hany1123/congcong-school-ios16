@@ -168,7 +168,10 @@ struct ReviewView: View {
             .overlay {
                 RoundedRectangle(cornerRadius: Radius.card)
                     .fill(active ? tint.opacity(0.08) : Color.clear)
-                    .strokeBorder(active ? tint : DuoColors.border, style: StrokeStyle(lineWidth: 2))
+            }
+            .overlay {
+                RoundedRectangle(cornerRadius: Radius.card)
+                    .stroke(active ? tint : DuoColors.border, lineWidth: 2)
             }
         }
         .buttonStyle(ChunkyChipStyle(ledgeColor: active ? tint : DuoColors.border, isCapsule: false))
