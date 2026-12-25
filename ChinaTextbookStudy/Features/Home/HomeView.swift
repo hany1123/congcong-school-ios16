@@ -63,7 +63,7 @@ struct HomeView: View {
                     reloadOutline()   // refresh the claimed chest's node
                 }
             )
-            .presentationBackground(.clear)
+            .compatClearPresentationBackground()
         }
         .toolbar(.hidden, for: .navigationBar)
         // 联赛周一结算幕（Wave E1）：打开 app 落在首页时若上周结果没看，
@@ -84,7 +84,7 @@ struct HomeView: View {
         )) {
             if let claim = progressStore.pendingDailyReward {
                 DailyRewardCard(claim: claim) { progressStore.pendingDailyReward = nil }
-                    .presentationBackground(.clear)
+                    .compatClearPresentationBackground()
             }
         }
         // 0 心预拦截：先看倒计时/补心，别把孩子放进一节答不了错的课。

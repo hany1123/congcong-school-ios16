@@ -363,7 +363,7 @@ struct PassageReaderView: View {
                 Image(systemName: "mic.fill")
                     .font(.system(size: 16, weight: .bold))
                     .foregroundStyle(DuoColors.danger)
-                    .symbolEffect(.pulse, options: .repeating, isActive: !reduceMotion)
+                    .compatPulseEffect(active: !reduceMotion)
             } else {
                 SlowTTSButton(path: s.audio, size: 16, highlightIndex: index)
                     .disabled(followup.isActive)

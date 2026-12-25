@@ -113,7 +113,7 @@ struct LessonResultView: View {
                     },
                     onDismiss: { showChest = false }
                 )
-                .presentationBackground(.clear)
+                .compatClearPresentationBackground()
             }
         }
     }

@@ -29,3 +29,29 @@ struct CompatContentUnavailableView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
+
+/// `.presentationBackground` is iOS 16.4+; on iOS 16.0-16.3 keep the system sheet background.
+extension View {
+    func compatClearPresentationBackground() -> some View {
+        if #available(iOS 16.4, *) {
+            return AnyView(self.compatClearPresentationBackground())
+        }
+        return AnyView(self)
+    }
+
+    /// `.symbolEffect(.pulse)` is iOS 17+; use a plain scale pulse on iOS 16.
+    func compatPulseEffect(active: Bool) -> some View {
+        guard active else { return AnyView(self) }
+        return AnyView(self.modifier(CompatPulseModifier()))
+    }
+}
+
+private struct CompatPulseModifier: ViewModifier {
+    @State private var pulsing = false
+    func body(content: Content) -> some View {
+        content
+            .scaleEffect(pulsing ? 1.18 : 1.0)
+            .animation(.easeInOut(duration: 0.7).repeatForever(autoreverses: true), value: pulsing)
+            .onAppear { pulsing = true }
+    }
+}

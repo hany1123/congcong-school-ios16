@@ -117,7 +117,7 @@ struct BookDetailView: View {
                 },
                 onDismiss: { activeChest = nil }
             )
-            .presentationBackground(.clear)
+            .compatClearPresentationBackground()
         }
         // 0 心预拦截：先看倒计时/补心，别把孩子放进一节答不了错的课。
         .sheet(isPresented: $showZeroHeartsSheet) {
