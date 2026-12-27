@@ -1,11 +1,11 @@
 {
   "platform": "ios-trollstore",
   "version": "1.0",
-  "build": 9,
-  "upstreamSha": "69b22888fe7da3e59a2a7931b6d82133f442a3e7",
-  "publishedAt": "2026-12-25T08:55:15Z",
+  "build": 10,
+  "upstreamSha": "b546f626b5791ff53b6e1b16530c9883538a8b9d",
+  "publishedAt": "2026-12-27T06:47:07Z",
   "ipaUrl": "https://github.com/hany1123/congcong-school-ios16/releases/download/ios16-auto/CongcongSchool-iOS16-TrollStore.ipa",
-  "sha256": "57687f40f10d9c75108f2ed50b43a5ee8ee9566c5a448ddb78c232a0b0757664",
+  "sha256": "b91485ca26f4aac7ee4f1a11860799a8f6e7d2fb34fb43a16f7ec9a489464c9e",
   "minIos": "16.3",
-  "notes": "上游 69b2288 自动同步构建，下载后请在「文件」中分享给 TrollStore 安装。"
+  "notes": "上游 b546f62 自动同步构建，下载后请在「文件」中分享给 TrollStore 安装。"
 }
